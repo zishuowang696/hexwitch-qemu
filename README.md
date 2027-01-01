@@ -2,8 +2,20 @@
 
 基于 QEMU 11.1.4 的 ARM64 虚拟开发板设备模型源码，用于在 PC 上运行 OpenWrt One（MT7981B）、GL-MT6000（MT7986A）、BPI-R4（MT7988A）和 Raspberry Pi 5（BCM2712/RP1）固件，适合 OpenWrt / 嵌入式学习、驱动实验、固件开发和自动化回归。
 
-> 这里**只开源 QEMU 设备模型与机器源码**；HexWitch Simulator 的 Windows 安装包、图形界面、控制服务、Web UI、launcher、打包脚本和固件资产不开源。
-> 想直接使用免安装环境的成品：**https://embedai.com.cn/openwrt-one**（不用买开发板，点击就可以学 OpenWrt One）。
+> **成品一键体验 / Windows 安装包 / 完整教程与实验：https://embedai.com.cn/openwrt-one**
+>
+> 不用买开发板，点击就可以学 OpenWrt One。这里只放 QEMU 机器/设备模型源码；安装包、Web UI、控制服务、launcher 和固件资产不在本仓库。
+
+## 抖音扫码关注「南极熊」
+
+更多 OpenWrt One 虚拟开发板、嵌入式教程和更新视频会第一时间发在抖音（抖音号 73630940149）：
+
+<p align="left">
+  <img src="docs/assets/douyin-qr.png" alt="抖音二维码：南极熊" width="180" />
+</p>
+
+- 官网 / 安装包 / 教程：**https://embedai.com.cn/openwrt-one**
+- 产品动态与视频：抖音「南极熊」；官网视频页：**https://embedai.com.cn/videos/openwrt-one-overview**
 
 ## 支持机型
 
