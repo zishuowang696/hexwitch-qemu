@@ -1,0 +1,80 @@
+/dts-v1/;
+
+/ {
+    compatible = "openwrt,one-qemu", "mediatek,mt7981";
+    #address-cells = <2>;
+    #size-cells = <2>;
+    interrupt-parent = <&gic>;
+
+    cpus {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        cpu@0 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a53";
+            reg = <0x0>;
+            enable-method = "psci";
+        };
+
+        cpu@1 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a53";
+            reg = <0x1>;
+            enable-method = "psci";
+        };
+    };
+
+    memory@40000000 {
+        device_type = "memory";
+        reg = <0x0 0x40000000 0x0 0x40000000>;
+    };
+
+    psci {
+        compatible = "arm,psci-1.0";
+        method = "smc";
+    };
+
+    timer {
+        compatible = "arm,armv8-timer";
+        always-on;
+        interrupts = <1 13 4>,
+                     <1 14 4>,
+                     <1 11 4>,
+                     <1 10 4>;
+    };
+
+    gic: interrupt-controller@c000000 {
+        compatible = "arm,gic-v3";
+        #interrupt-cells = <3>;
+        #address-cells = <2>;
+        #size-cells = <2>;
+        interrupt-controller;
+        reg = <0x0 0x0c000000 0x0 0x40000>,
+              <0x0 0x0c080000 0x0 0x200000>;
+        interrupts = <1 9 4>;
+    };
+
+    soc {
+        compatible = "simple-bus";
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+
+        serial0: serial@11002000 {
+            compatible = "ns16550a";
+            reg = <0x0 0x11002000 0x0 0x1000>;
+            interrupts = <0 123 4>;
+            clock-frequency = <1843200>;
+            reg-shift = <2>;
+        };
+    };
+
+    chosen {
+        stdout-path = "serial0:115200n8";
+    };
+
+    aliases {
+        serial0 = &serial0;
+    };
+};

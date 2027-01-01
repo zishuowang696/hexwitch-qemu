@@ -1,0 +1,14 @@
+*.c.inc         diff=c
+*.h.inc         diff=c
+*.m             diff=objc
+*.py            diff=python
+*.rs            diff=rust
+*.rs.inc        diff=rust
+Cargo.lock      diff=toml merge=binary
+
+*.patch         -text -whitespace
+
+# Windows batch files must always be checked out with CRLF; cmd.exe misparses
+# LF-only labels/blocks when packages are staged on Linux CI runners.
+*.bat           text eol=crlf
+*.cmd           text eol=crlf

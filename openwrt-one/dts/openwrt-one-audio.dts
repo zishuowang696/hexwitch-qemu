@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * OpenWrt One virtual audio board overlay: MT7981 AFE (eTDM/I2S) + WM8960.
+ *
+ * Apply on a DTB that already has the OpenWrt MT7981 audio-controller node
+ * (compatible "mediatek,mt79xx-audio", disabled) and an enabled i2c0 bus.
+ * On the QEMU machine this matches the devices added by -M openwrt-one,audio=on:
+ *   AFE   @ 0x11210000 (IRQ 106)
+ *   WM8960 @ I2C 0x1a
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target-path = "/soc/audio-controller@11210000";
+		__overlay__ {
+			compatible = "mediatek,mt7986-afe";
+			status = "okay";
+		};
+	};
+
+	fragment@1 {
+		target-path = "/soc/i2c@11007000";
+		__overlay__ {
+			wm8960: wm8960@1a {
+				compatible = "wlf,wm8960";
+				#sound-dai-cells = <0>;
+				reg = <0x1a>;
+			};
+		};
+	};
+
+	fragment@2 {
+		target-path = "/";
+		__overlay__ {
+			sound_wm8960 {
+				compatible = "mediatek,mt7986-wm8960-sound";
+				audio-routing = "Headphone", "HP_L",
+						"Headphone", "HP_R",
+						"LINPUT1", "AMIC",
+						"RINPUT1", "AMIC";
+				status = "okay";
+
+				platform {
+					sound-dai = <&afe>;
+				};
+
+				codec {
+					sound-dai = <&wm8960>;
+				};
+			};
+		};
+	};
+};
